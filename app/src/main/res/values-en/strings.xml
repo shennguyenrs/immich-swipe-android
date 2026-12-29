@@ -145,6 +145,9 @@
     <string name="swipe_syncing">Syncing…</string>
     <string name="swipe_congratulations">Congratulations! Album sorted.</string>
     <string name="swipe_check_before_delete">Check before deletion</string>
+    <string name="fullscreen_lock_rotation">Lock orientation</string>
+    <string name="fullscreen_unlock_rotation">Unlock orientation</string>
+    <string name="fullscreen_skip">Skip</string>
 
     <!-- Durations -->
     <string name="swipe_reset_confirm_msg">Are you sure you want to delete all %1$d unsynced swipe decisions for this session?</string>

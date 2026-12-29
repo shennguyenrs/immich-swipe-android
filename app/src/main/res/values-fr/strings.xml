@@ -180,6 +180,9 @@
     <string name="swipe_syncing">Synchronisation…</string>
     <string name="swipe_congratulations">Félicitations ! Album trié.</string>
     <string name="swipe_check_before_delete">Vérifiez avant suppression</string>
+    <string name="fullscreen_lock_rotation">Verrouiller l\'orientation</string>
+    <string name="fullscreen_unlock_rotation">Déverrouiller l\'orientation</string>
+    <string name="fullscreen_skip">Passer</string>
     <string name="swipe_sort_button">Trier et filtrer</string>
     <string name="swipe_sort_order_title">Trier par</string>
     <string name="swipe_sort_date_desc">Date (Récents en premier)</string>

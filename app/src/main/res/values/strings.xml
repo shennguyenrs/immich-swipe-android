@@ -179,6 +179,9 @@
     <string name="swipe_syncing">Syncing…</string>
     <string name="swipe_congratulations">Congratulations! Album sorted.</string>
     <string name="swipe_check_before_delete">Check before deletion</string>
+    <string name="fullscreen_lock_rotation">Lock orientation</string>
+    <string name="fullscreen_unlock_rotation">Unlock orientation</string>
+    <string name="fullscreen_skip">Skip</string>
     <string name="swipe_sort_button">Sort and filter</string>
     <string name="swipe_sort_order_title">Sort by</string>
     <string name="swipe_sort_date_desc">Date (Newest first)</string>
