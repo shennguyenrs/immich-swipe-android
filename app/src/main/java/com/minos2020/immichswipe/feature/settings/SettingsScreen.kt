@@ -71,7 +71,8 @@ fun SettingsScreen(
     ) { uri ->
         uri?.let {
             val scope = uiState.pendingDatabaseScope ?: DatabaseScope.USER
-            context.contentResolver.openOutputStream(it)?.let { outputStream ->
+            // "wt" tronque le fichier existant ; le mode "w" par défaut peut laisser une ancienne queue de JSON.
+            context.contentResolver.openOutputStream(it, "wt")?.let { outputStream ->
                 viewModel.exportDatabase(scope, outputStream)
             }
         }
@@ -606,6 +607,43 @@ fun SettingsScreen(
                             },
                             valueRange = 1.25f..4f,
                             steps = 10,
+                            modifier = Modifier.padding(horizontal = 8.dp)
+                        )
+                    }
+
+                    Spacer(Modifier.height(8.dp))
+
+                    // Zoom au double-tap sur une image en plein écran
+                    Text(
+                        text = stringResource(R.string.settings_double_tap_zoom_label),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_double_tap_zoom_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.outline
+                    )
+                    Spacer(Modifier.height(8.dp))
+
+                    var localZoom by remember(uiState.doubleTapZoomLevel) {
+                        mutableStateOf(roundToQuarter(uiState.doubleTapZoomLevel).coerceIn(1.5f, 4f))
+                    }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = stringResource(R.string.settings_speed_x, formatSpeedMultiplier(localZoom)),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Slider(
+                            value = localZoom,
+                            onValueChange = { localZoom = roundToQuarter(it) },
+                            onValueChangeFinished = {
+                                viewModel.setDoubleTapZoomLevel(roundToQuarter(localZoom).coerceIn(1.5f, 4f))
+                            },
+                            valueRange = 1.5f..4f,
+                            steps = 9,
                             modifier = Modifier.padding(horizontal = 8.dp)
                         )
                     }
