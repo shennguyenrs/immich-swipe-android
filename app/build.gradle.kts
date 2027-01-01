@@ -29,6 +29,20 @@ android {
         includeInBundle = false
     }
 
+    // In CI, allow signing debug builds with a fixed keystore provided via env vars
+    // so repeated CI debug APKs update in place over the previous one.
+    signingConfigs {
+        getByName("debug") {
+            val ciKeystoreFile = System.getenv("DEBUG_KEYSTORE_FILE")
+            if (!ciKeystoreFile.isNullOrBlank()) {
+                storeFile = file(ciKeystoreFile)
+                storePassword = System.getenv("DEBUG_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("DEBUG_KEY_ALIAS")
+                keyPassword = System.getenv("DEBUG_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

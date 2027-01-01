@@ -43,7 +43,21 @@ jobs:
           echo "App version: $version"
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          DEBUG_KEYSTORE_PASSWORD: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
+          DEBUG_KEY_ALIAS: ${{ secrets.DEBUG_KEY_ALIAS }}
+          DEBUG_KEY_PASSWORD: ${{ secrets.DEBUG_KEY_PASSWORD }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            export DEBUG_KEYSTORE_FILE="$RUNNER_TEMP/ci-debug.keystore"
+            trap 'rm -f "$DEBUG_KEYSTORE_FILE"' EXIT
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$DEBUG_KEYSTORE_FILE"
+            ./gradlew assembleDebug --no-daemon
+          else
+            echo "::warning::DEBUG_KEYSTORE_BASE64 secret is not set; debug APK uses an ephemeral signing key"
+            ./gradlew assembleDebug --no-daemon
+          fi
 
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --no-daemon
